@@ -1,0 +1,18 @@
+{
+	"id": 108,
+	"name": "Shitty Ch1ll Puddy",
+	"author": "Hennkrido",
+	"creators": ["ZirkVTR"],
+	"verifier": "ItsH3nry",
+	"verification": "https://youtu.be/h9tauAGOqn4",
+	"percentToQualify": "77",
+	"password": "",
+	"records": [
+        {
+			"user": "Hennkrido",
+			"link": "https://youtu.be/iEse4_UfNyU",
+			"percent": 100,
+			"hz": 120
+		}
+	]
+}

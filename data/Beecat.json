@@ -1,0 +1,24 @@
+{
+	"id": 101,
+	"name": "Beecat",
+	"author": "Hennkrido",
+	"creators": ["CelestialCat", "Delly", "Rebuild", "Zamos", "Awedsy", "Peton", "SundayGMD", "TopHatMark", "YouKnowWho"],
+	"verifier": "Hennkrido",
+	"verification": "https://youtu.be/epW2aSBa4os",
+	"percentToQualify": "66",
+	"password": "",
+	"records": [
+		{
+			"user": "Tomi",
+			"link": "https://www.youtube.com/watch?v=SxlxMjkiQy8",
+			"percent": 100,
+			"hz": 120
+		},
+		{
+			"user": "Mixuromit0",
+			"link": "https://youtu.be/x-GssYjSx7I",
+			"percent": 100,
+			"hz": 60
+		}
+	]
+}

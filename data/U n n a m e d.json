@@ -1,0 +1,18 @@
+{
+	"id": 105,
+	"name": "U n n a m e d",
+	"author": "Hennkrido",
+	"creators": ["Hennkrido"],
+	"verifier": "Hennkrido",
+	"verification": "https://youtu.be/b41IyIQkRSM",
+	"percentToQualify": "100",
+	"password": "",
+	"records": [
+        {
+			"user": "ItsLemon Demon",
+			"link": "https://youtu.be/NeVkB3Xgef4",
+			"percent": 100,
+			"hz": 60
+		}
+	]
+}
