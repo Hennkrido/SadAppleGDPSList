@@ -1,9 +1,9 @@
 export default {
-    template: `
-        <button class="btn">
-            <span class="type-label-lg">
-                <slot></slot>
-            </span>
-        </button>
-    `,
+	template: `
+		<button class="btn">
+			<span class="type-label-lg">
+				<slot></slot>
+			</span>
+		</button>
+	`,
 };
