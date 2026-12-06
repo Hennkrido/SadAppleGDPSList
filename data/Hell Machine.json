@@ -8,5 +8,11 @@
 	"percentToQualify": "100",
 	"password": "",
 	"records": [
+		{
+			"user": "Tomi",
+			"link": "https://youtu.be/t31qu9xLTLw",
+			"percent": 100,
+			"hz": 120
+		}
 	]
 }
