@@ -115,7 +115,7 @@ export default {
 						La grabación debe mostrar la endscreen entera, o si no el récord sera invalido
 					</p>
 					<p>
-						No se permiten swag routes o bug routes
+						No se permiten secret ways, swag routes, ni bug routes
 					</p>
 					<p>
 						Solo se permiten versiones del nivel que no modifiquen la dificultad del nivel - las versiones "bug fix" tienen que ser evaluadas por un administrador
