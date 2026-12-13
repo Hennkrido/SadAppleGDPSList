@@ -83,6 +83,9 @@
 .page-list .level-container .level .records .hz {
 	padding-block: 1rem;
 }
+.page-list .level-container .level .records .hz {
+	white-space: nowrap;
+}
 .page-list .level-container .level .records .user {
 	width: 100%;
 }

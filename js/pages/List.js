@@ -14,6 +14,16 @@ const roleIconMap = {
 	trial: "user-lock",
 };
 
+const formatHz = record => {
+	const flags = [
+		record.cbf && "(CBF)",
+		record.cbs && "(CBS)",
+		record.caf && "(CAF)",
+	].filter(Boolean);
+
+	return flags.length ? `${record.hz}FPS ${flags.join(" ")}` : `${record.hz}FPS`;
+};
+
 export default {
 	components: { Spinner, LevelAuthors },
 	template: `
@@ -70,9 +80,7 @@ export default {
 							<td class="mobile">
 								<img v-if="record.mobile" :src="\`/assets/phone-landscape\${store.dark ? '-dark' : ''}.svg\`" alt="Mobile">
 							</td>
-							<td class="hz">
-								<p>{{ record.hz }}Hz</p>
-							</td>
+							<td class="hz"><p>{{ formatHz(record) }}</p></td>
 						</tr>
 					</table>
 				</div>
@@ -180,5 +188,6 @@ export default {
 	methods: {
 		embed,
 		score,
-	},
+		formatHz
+	}
 };

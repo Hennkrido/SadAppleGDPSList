@@ -12,13 +12,15 @@
 			"user": "Tomi",
 			"link": "https://www.youtube.com/watch?v=SxlxMjkiQy8",
 			"percent": 100,
-			"hz": 120
+			"hz": 120,
+			"cbf": true
 		},
 		{
 			"user": "Mixuromit0",
 			"link": "https://youtu.be/x-GssYjSx7I",
 			"percent": 100,
-			"hz": 60
+			"hz": 60,
+			"cbf": true
 		}
 	]
 }

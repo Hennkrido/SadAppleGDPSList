@@ -12,7 +12,8 @@
 			"user": "Hennkrido",
 			"link": "https://youtu.be/iEse4_UfNyU",
 			"percent": 100,
-			"hz": 120
+			"hz": 120,
+			"cbf": true
 		}
 	]
 }
