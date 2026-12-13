@@ -1,5 +1,6 @@
 import { fetchList } from '../content.js';
 import { getThumbnailFromId, getYoutubeIdFromUrl, shuffle } from '../util.js';
+import {LIST_CONFIG} from '../config.js';
 
 import Spinner from '../components/Spinner.js';
 import Btn from '../components/Btn.js';
@@ -186,10 +187,11 @@ export default {
 				video: lvl.verification,
 			}));
 			const list = [];
-			if (this.useMainList) list.push(...fullListMapped.slice(0, 75));
-			if (this.useExtendedList) {
-				list.push(...fullListMapped.slice(75, 150));
-			}
+			if(this.useMainList)
+				list.push(...fullListMapped.slice(0, LIST_CONFIG.mainEnd));
+			
+			if(this.useExtendedList)
+				list.push(...fullListMapped.slice(LIST_CONFIG.mainEnd, LIST_CONFIG.extendedEnd));
 
 			// random 100 levels
 			this.levels = shuffle(list).slice(0, 100);

@@ -1,41 +1,49 @@
-/**
- * Numbers of decimal digits to round to
- */
-const scale = 2;
+import {LIST_CONFIG} from './config.js';
 
-/**
- * Calculate the score awarded when having a certain percentage on a list level
- * @param {Number} rank Position on the list
- * @param {Number} percent Percentage of completion
- * @param {Number} minPercent Minimum percentage required
- * @returns {Number}
- */
-export function score(rank, percent, minPercent) {
-	if(rank > 150) return 0;
-	if(rank > 75 && percent < 100) return 0;
+const scale = LIST_CONFIG.scoreScale;
+const factor = 10 ** scale;
 
-	let score = (-24.9975 * Math.pow(rank - 1, .4) + 350) * ((percent - (minPercent - 1)) / (100 - (minPercent - 1)));
-	score = Math.max(0, score);
+const computeCurveParams = () => {
+	const {mainEnd, extendedEnd, maxScore, mainEndScore, extendedEndScore} = LIST_CONFIG;
 
-	if(percent != 100)
-		return round(score - score / 3);
+	if(extendedEnd <= 1)
+		return {exponent: 1, coeff: 0};
 
-	return Math.max(round(score), 0);
-}
+	const mainSpan = Math.max(1, mainEnd - 1);
+	const extSpan = Math.max(1, extendedEnd - 1);
 
-export function round(num) {
-	if(!('' + num).includes('e')) {
-		return +(Math.round(num + 'e+' + scale) + 'e-' + scale);
-	} else {
-		var arr = ('' + num).split('e');
-		var sig = '';
-		if(+arr[1] + scale > 0)
-			sig = '+';
-		
-		return +(
-			Math.round(+arr[0] + 'e' + sig + (+arr[1] + scale)) +
-			'e-' +
-			scale
-		);
+	if(mainEnd <= 1 || mainEnd >= extendedEnd || mainEndScore <= extendedEndScore) {
+		const exponent = 0.6;
+		const coeff = (maxScore - extendedEndScore) / Math.pow(extSpan, exponent);
+
+		return {exponent, coeff};
 	}
+
+	const dropMain = Math.max(0.01, maxScore - mainEndScore);
+	const dropExt = Math.max(dropMain + 0.01, maxScore - extendedEndScore);
+	const rawExponent = Math.log(dropExt / dropMain) / Math.log(extSpan / mainSpan);
+	const exponent = Math.max(0.15, Math.min(2.5, rawExponent));
+
+	const coeff = rawExponent === exponent
+		? dropMain / Math.pow(mainSpan, exponent)
+		: dropExt / Math.pow(extSpan, exponent);
+
+	return {exponent, coeff};
 }
+
+export const score = (rank, percent, minPercent) => {
+	if(LIST_CONFIG.extendedEnd < 1 || rank < 1 || rank > LIST_CONFIG.extendedEnd) return 0;
+	if(rank > LIST_CONFIG.mainEnd && percent < 100) return 0;
+	if(rank <= LIST_CONFIG.mainEnd && percent < minPercent) return 0;
+
+	const {exponent, coeff} = computeCurveParams();
+	const rawFull = LIST_CONFIG.maxScore - coeff * Math.pow(Math.max(0, rank - 1), exponent);
+	const fullScore = Math.max(0, rawFull);
+
+	if(percent >= 100)
+		return Math.max(round(fullScore), 0);
+
+	return Math.max(round((fullScore * percent) / 100), 0);
+}
+
+export const round = num => Math.round((num + Number.EPSILON) * factor) / factor;

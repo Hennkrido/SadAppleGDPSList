@@ -2,6 +2,7 @@ import { store } from "../main.js";
 import { embed } from "../util.js";
 import { score } from "../score.js";
 import { fetchEditors, fetchList } from "../content.js";
+import {LIST_CONFIG} from "../config.js";
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
@@ -35,7 +36,7 @@ export default {
 				<table class="list" v-if="list">
 					<tr v-for="([level, err], i) in list">
 						<td class="rank">
-							<p v-if="i + 1 <= 150" class="type-label-lg">#{{ i + 1 }}</p>
+							<p v-if="i + 1 <= LIST_CONFIG.extendedEnd" class="type-label-lg">#{{ i + 1 }}</p>
 							<p v-else class="type-label-lg">Legacy</p>
 						</td>
 						<td class="level" :class="{ 'active': selected == i, 'error': !level }">
@@ -66,8 +67,8 @@ export default {
 						</li>
 					</ul>
 					<h2>Records</h2>
-					<p v-if="selected + 1 <= 75"><strong>{{ level.percentToQualify }}%</strong> or better to qualify</p>
-					<p v-else-if="selected +1 <= 150"><strong>100%</strong> or better to qualify</p>
+					<p v-if="selected + 1 <= LIST_CONFIG.mainEnd"><strong>{{ level.percentToQualify }}%</strong> or better to qualify</p>
+					<p v-else-if="selected + 1 <= LIST_CONFIG.extendedEnd"><strong>100%</strong> or better to qualify</p>
 					<p v-else>This level does not accept new records.</p>
 					<table class="records">
 						<tr v-for="record in level.records" class="record">
@@ -142,7 +143,8 @@ export default {
 		selected: 0,
 		errors: [],
 		roleIconMap,
-		store
+		store,
+		LIST_CONFIG,
 	}),
 	computed: {
 		level() {
