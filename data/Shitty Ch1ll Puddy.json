@@ -14,6 +14,13 @@
 			"percent": 100,
 			"hz": 120,
 			"cbf": true
+		},
+		{
+			"user": "Tomi",
+			"link": "https://youtu.be/udQxU1Ogv0E",
+			"percent": 100,
+			"hz": 240,
+			"cbf": true
 		}
 	]
 }
